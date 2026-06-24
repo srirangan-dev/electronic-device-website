@@ -1,0 +1,85 @@
+.products-page { padding: 30px 0 60px; }
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.products-header h1 { font-size: 24px; font-weight: 700; }
+.products-header p { font-size: 14px; color: var(--text-light); }
+
+.products-controls { display: flex; gap: 12px; align-items: center; }
+
+.products-search {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  width: 220px;
+  background: var(--white);
+}
+
+.products-search:focus { border-color: var(--primary); }
+
+.sort-select {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.category-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.pill {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+  transition: all 0.2s;
+}
+
+.pill:hover { border-color: var(--primary); color: var(--primary); }
+.pill.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+.all-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-light);
+}
+
+.no-results i { font-size: 56px; color: var(--border); margin-bottom: 16px; display: block; }
+.no-results h3 { font-size: 20px; font-weight: 700; color: var(--text-mid); margin-bottom: 8px; }
+.no-results p { margin-bottom: 20px; }
+
+@media (max-width: 1024px) { .all-products-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) {
+  .all-products-grid { grid-template-columns: repeat(2, 1fr); }
+  .products-header { flex-direction: column; align-items: flex-start; }
+  .products-controls { width: 100%; }
+  .products-search { flex: 1; width: auto; }
+}
+@media (max-width: 480px) { .all-products-grid { grid-template-columns: 1fr; } }
